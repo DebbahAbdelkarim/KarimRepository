@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 
     @Getter
     @RequiredArgsConstructor
-    enum Permission {
+    public enum Permission {
         ADMIN_CREATE("Create"),
         ADMIN_READ("Read"),
         ADMIN_UPDATE("Update"),

@@ -13,7 +13,4 @@ public class HomeController {
     public String home() {
         return "forward:/index.html";
     }
-
-    //@GetMapping("/addExercise")
-    //public String addExercise(){return ""}
 }

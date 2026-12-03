@@ -9,8 +9,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @RequiredArgsConstructor
+@RequestMapping("/api/v1/auth")
 public class AuthController {
 
     private final UserDao userDao;
@@ -28,4 +30,8 @@ public class AuthController {
         return authenticationService.authenticate(request);
     }
 
+    @PostMapping("/logout")
+    ResponseEntity<?> logOut(){
+        return logOutService.logOut();
+    }
 }

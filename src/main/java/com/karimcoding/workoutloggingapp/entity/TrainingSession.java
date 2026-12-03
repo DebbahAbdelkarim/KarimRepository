@@ -1,10 +1,12 @@
 package com.karimcoding.workoutloggingapp.entity;
 
+import jakarta.persistence.Entity;
 import lombok.Getter;
 import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 @Getter
 @Setter
 public class TrainingSession {

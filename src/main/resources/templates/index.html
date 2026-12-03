@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Page Title</title>
+</head>
+<body>
+
+    <div>
+        Your sessions:
+        <ul>
+            <li></li>
+        </ul>
+    </div>
+
+
+    <form th:action="@{/submit-form}" method="post">
+        <button type="submit" name="Add Training Session">
+            Add Training Session
+        </button>
+    </form>
+
+</body>
+</html>
