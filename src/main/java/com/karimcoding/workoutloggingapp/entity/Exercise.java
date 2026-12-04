@@ -7,7 +7,7 @@ import java.util.List;
 
 @Data
 @Entity
-public class Exercise {
+public class Exercise extends Activity{
 
 
     @Id

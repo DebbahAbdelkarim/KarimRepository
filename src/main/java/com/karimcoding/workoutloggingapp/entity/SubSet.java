@@ -4,7 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
 @Entity
-public class SubSet {
+public class SubSet extends Activity{
 
     @Id
     int id;

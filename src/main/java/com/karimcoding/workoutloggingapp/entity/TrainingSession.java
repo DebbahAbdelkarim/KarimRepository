@@ -9,7 +9,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-public class TrainingSession {
+public class TrainingSession extends Activity{
 
     private final String sessionName;
     private String sessionNote;

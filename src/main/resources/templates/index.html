@@ -6,12 +6,16 @@
 </head>
 <body>
 
+This is the page that shows all the stats from sessions to the subsets, as a long list
+And it is also the page that the url pattern /Home takes to
+
     <div>
         Your sessions:
         <ul>
-            <li></li>
+            <li>${session}</li>
         </ul>
     </div>
+
 
 
     <form th:action="@{/submit-form}" method="post">

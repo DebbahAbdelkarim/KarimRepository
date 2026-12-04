@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class TrainingSet {
+public class TrainingSet extends Activity {
 
     @Id
     int id;
