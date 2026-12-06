@@ -6,10 +6,10 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
 @Getter
 @Setter
 public class TrainingSession extends Activity{
+
 
     private final String sessionName;
     private String sessionNote;

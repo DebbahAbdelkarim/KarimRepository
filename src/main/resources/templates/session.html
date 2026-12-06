@@ -2,14 +2,27 @@
 <html lang="en" xmlns:th="http://thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Page Title</title>
+    <title>Session</title>
 </head>
 <body>
 
 This is the page that should appear when the user is adding a session, and the one
 that the /AddSession url points to. It's where the form for adding a session should be written.
 
-Clicking submit here takes the user back to the index.html page
+Clicking Save Session here takes the user back to the index.html page.
+
+
+<form th:action="@{/submit-form}" method="post">
+    <button type="submit" name="Save Session">
+        Save Session
+    </button>
+</form>
+
+<form th:action="@{/submit-form}" method="post">
+    <button type="button" name="Add Exercise">
+        Add Exercise
+    </button>
+</form>
 
 </body>
 </html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Page Title</title>
+</head>
+<body>
+
+This is the page that should appear when the user is adding a TrainingSet, and the one
+that the /AddTrainingSet url points to. It's where the form for adding a TrainingSet should be written.
+
+Clicking Save Set here takes the user back to the exercise.html page.
+
+<form th:action="@{/submit-form}" method="post">
+    <button type="submit" name="Save Training Set">
+        Save Set
+    </button>
+</form>
+
+<form th:action="@{/submit-form}" method="post">
+    <button type="submit" name="Save Training Set">
+        Add SubSet
+    </button>
+</form>
+
+</body>
+</html>
