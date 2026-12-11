@@ -13,6 +13,7 @@ public class MainController {
 
     DataBase dataBase;
     boolean loggedIn;
+    User loggedInUser;
 
     @GetMapping("/")
     public String landingPage() {
@@ -22,7 +23,11 @@ public class MainController {
     }
 
     @GetMapping("/home")
-    public String home() {
+    public String home(Model model) {
+
+        model.addAttribute("user_name", loggedInUser.name());
+        model.addAttribute("user_email", loggedInUser.email());
+
         return "home";
     }
 
@@ -32,18 +37,32 @@ public class MainController {
                         @RequestParam String email,
                         @RequestParam String password) {
 
+        //I know something is wrong here, but I'm not sure how to fix this method yet.
+
         for (User user: dataBase.getUsers()) {
-            if (       user.name().equals(name)
-                    && user.email().equals(email)
+            if (       user.email().equals(email)
                     && user.password().equals(password))
-            {return "home";} else {return "error";}
+            {
+                loggedIn = true;
+                loggedInUser = user;
+                return "home";
+
+            } else {return "error";}
         }
 
         return "logIn";
     }
 
     @GetMapping("/signup")
-    public String signUp() {return "signUp";}
+    public String signUp(Model model,
+                         @RequestParam String name,
+                         @RequestParam String email,
+                         @RequestParam String password)
+
+    // Still to do.
+    // I think this is the only method that needs to be a post method.
+
+    {return "signUp";}
 
     @GetMapping("/error")
     public String error() {return "error";}
