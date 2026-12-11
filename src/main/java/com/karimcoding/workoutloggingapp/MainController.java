@@ -38,6 +38,8 @@ public class MainController {
                         @RequestParam String password) {
 
         //I know something is wrong here, but I'm not sure how to fix this method yet.
+        //I don't know how to make it stop using the if statement before showing the
+        //page because I think that's what makes the error pages show up.
 
         for (User user: dataBase.getUsers()) {
             if (       user.email().equals(email)
