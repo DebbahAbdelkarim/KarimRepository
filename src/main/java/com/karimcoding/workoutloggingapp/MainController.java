@@ -25,25 +25,14 @@ public class MainController {
     @GetMapping("/home")
     public String home(Model model) {
 
-        if (loggedInUser != null) {
-            model.addAttribute("user_name", loggedInUser.name());
-            model.addAttribute("user_email", loggedInUser.email());
+        if (loggedInUser == null) {
+            return "redirect:/login";
         }
+
+        model.addAttribute("user_name", loggedInUser.name());
+        model.addAttribute("user_email", loggedInUser.email());
+
         return "home";
-    }
-
-    @PostMapping("/logIn")
-    public String processLogin(@RequestParam String email,
-                               @RequestParam String password) {
-
-        for (User user: dataBase.getUsers()) {
-            if (user.email().equals(email) && user.password().equals(password)) {
-
-                loggedInUser = user;
-                return "redirect:/home";
-            }
-        }
-        return "login";
     }
 
     @GetMapping("/logIn")
@@ -51,15 +40,39 @@ public class MainController {
         return "logIn";
     }
 
-    @GetMapping("/signup")
+    @PostMapping("/logIn")
+    public String processLogin(Model model,
+                               @RequestParam String email,
+                               @RequestParam String password) {
+
+        for (User user: dataBase.getUsers()) {
+            if (user.email().equals(email) && user.password().equals(password)) {
+
+                loggedInUser = user;
+            }
+        }
+
+        model.addAttribute("name", loggedInUser.name());
+
+        return "loggedIn";
+    }
+
+    @GetMapping("/signUp")
+    public String showSignUpPage() {
+        return "signUp";
+    }
+
+    @PostMapping("/signUp")
     public String signUp(Model model,
                          @RequestParam String name,
                          @RequestParam String email,
-                         @RequestParam String password)
+                         @RequestParam String password) {
 
-    {return "signUp";}
+        dataBase.users.add(new User(name, email, password));
+
+        return "signUp";
+    }
 
     @GetMapping("/error")
     public String error() {return "error";}
-
 }
